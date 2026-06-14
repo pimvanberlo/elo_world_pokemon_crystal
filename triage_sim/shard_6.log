@@ -1,0 +1,45 @@
+WIN @109519423: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @109536128: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @110374536: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @111756850: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @111875290: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @112880365: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @116224461: maxdef=4 A=1 B=1 open=1 (end alive r0 b1)
+WIN @117137183: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @117380147: maxdef=1 A=0 B=1 open=0 (end alive r0 b1)
+WIN @117653240: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @118031667: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @118110173: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @120681493: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @122155348: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @122708268: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @122809369: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @123217687: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @123637482: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @124177782: maxdef=2 A=1 B=0 open=1 (end alive r0 b1)
+WIN @125062400: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @126885678: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @126930243: maxdef=1 A=1 B=1 open=1 (end alive r0 b1)
+Battles: 18181819 in 1531.98s (11868/s)
+RED  wins: 18181797  (99.9999%)
+BLUE wins:       22  (0.0001%)
+DRAWS:            0  (0.0000%)
+
+Red survivors at end (how close Blue got; 0 = Blue won):
+  0 Red left:       22  (0.000%)
+  1 Red left:     9366  (0.052%)
+  2 Red left:   302506  (1.664%)
+  3 Red left:  3226353  (17.745%)
+  4 Red left:  9212255  (50.667%)
+  5 Red left:  5069332  (27.881%)
+  6 Red left:   361985  (1.991%)
+Best Blue result: forced Red down to 0 survivor(s).
+
+FILTER FALSE-NEGATIVE ANALYSIS (22 Blue wins):
+  violated diff>=2 (rule C):        20
+  violated old rule A (Pikachu):    21
+  violated old rule B (Blastoise):  21
+  violated opening rule (general):  21
+  KILLED by live rules (open|C):    21
+  SURVIVE live rules (clean wins):  1
+First Blue win at sim-index 109519423

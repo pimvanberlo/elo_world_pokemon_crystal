@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 322, in <module>
+    K = int(sys.argv[2]) if len(sys.argv) > 2 else 8
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 308, in main
+    child = {"turn": node["turn"] + 1, "bsave": cb["bsave"], "demo": cb["demo"],
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 265, in run_attempt
+    shutil.copyfile(files.EXP_CHEAT, f"{env.sdir}/{files.CHEAT_NAME}")
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 213, in canonical_step
+    for c in cands[LOOKAHEAD_TOP:]:
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 107, in run_main_segment
+    self.segs = 0
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\detrng_protocol.py", line 76, in wrapped
+    call_fn(in_save, out_save, breakpoint_list, demo=demo, movie_context=movie_context, **kw)
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\utils\bgb.py", line 42, in call_bgb
+    return_code = subprocess.call(bgb_arguments, timeout=timeout)
+  File "C:\Users\pimme\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 347, in call
+    return p.wait(timeout=timeout)
+  File "C:\Users\pimme\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 1209, in wait
+    return self._wait(timeout=timeout)
+  File "C:\Users\pimme\AppData\Local\Programs\Python\Python310\lib\subprocess.py", line 1493, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['C:\\Users\\pimme\\Documents\\Development\\elo_world_pokemon_crystal\\static_files/bgb/bgb.exe', '-rom', 'C:\\Users\\pimme\\Documents\\Development\\elo_world_pokemon_crystal\\scratch\\steered_h37_1/saves/battlestate.sn1', '-br', 'BattleMenu/TOTALCLKS!=$52247554,SetUpBattlePartyMenu/TOTALCLKS!=$52247554,WinTrainerBattle/TOTALCLKS!=$52247554,LostBattle/TOTALCLKS!=$52247554,', '-hf', '-nobatt', '-stateonexit', 'C:\\Users\\pimme\\Documents\\Development\\elo_world_pokemon_crystal\\scratch\\steered_h37_1/saves/battlestate.sn1', '-set', 'CheatAutoSave=1', '-demoplay', 'C:\\Users\\pimme\\Documents\\Development\\elo_world_pokemon_crystal\\scratch\\steered_h37_1/demo/outdemo.dem']' timed out after 10 seconds

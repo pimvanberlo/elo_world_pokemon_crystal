@@ -4,7 +4,7 @@ from protobuf.battle_pb2 import *
 from utils.battle_printer import print_battle_summary, print_turn_summary, print_battle_winner
 
 
-def start_new_battle(seed: str, player: Tuple[int, int], enemy: Tuple[int, int]) -> BattleSummary:
+def start_new_battle(seed: str, player: Tuple[int, int], enemy: Tuple[int, int], verbose: bool = True) -> BattleSummary:
 	battle = BattleSummary()
 
 	battle.seed = seed
@@ -15,11 +15,12 @@ def start_new_battle(seed: str, player: Tuple[int, int], enemy: Tuple[int, int])
 	battle.enemy.trainer_class = enemy[0]
 	battle.enemy.instance = enemy[1]
 
-	print_battle_summary(battle)
+	if verbose:
+		print_battle_summary(battle)
 
 	return battle
 
-def add_turn(battle: BattleSummary, selected_action: str, action_outcome: int, player_battle_mon: Tuple[int, int, int, int], enemy_battle_mon: Tuple[int, int, int, int]) -> None:
+def add_turn(battle: BattleSummary, selected_action: str, action_outcome: int, player_battle_mon: Tuple[int, int, int, int], enemy_battle_mon: Tuple[int, int, int, int], verbose: bool = True) -> None:
 	new_turn = BattleSummary.TurnDescriptor()
 	new_turn.turn_number = len(battle.turns)
 
@@ -49,9 +50,10 @@ def add_turn(battle: BattleSummary, selected_action: str, action_outcome: int, p
 
 	battle.turns.append(new_turn)
 
-	print_turn_summary(battle, new_turn.turn_number)
+	if verbose:
+		print_turn_summary(battle, new_turn.turn_number)
 
-def end_battle(battle: BattleSummary, winner: str):
+def end_battle(battle: BattleSummary, winner: str, verbose: bool = True):
 	match winner:
 		case 'PLAYER':
 			battle.winner = BattleSummary.Winner.PLAYER
@@ -62,7 +64,8 @@ def end_battle(battle: BattleSummary, winner: str):
 		case 'EXCEPTION':
 			battle.winner = BattleSummary.Winner.DRAW_BY_EXCEPTION
 
-	print_battle_winner(battle)
+	if verbose:
+		print_battle_winner(battle)
 
 
 def make_batch(battles: List[BattleSummary]) -> BattleBatch:

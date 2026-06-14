@@ -1,14 +1,23 @@
 import itertools
+import os
 from typing import Iterable
 
 from constants.file_paths import AI_DEMO
 from utils.files import write_file
 from constants import buttons as button, buttons as buttons
 
+# Frames of padding after each press (a release frame + 2 held frames precede
+# it). Deliberate action sequences (menu navigation) need the full 12 — the
+# party menu drops tighter presses. The trailing text-advance mash tolerates
+# much less; it only paces text prompts. Override via DEMO_MASH_BUFFER.
+PRESS_BUFFER = int(os.environ.get("DEMO_PRESS_BUFFER", "12"))
+MASH_BUFFER = int(os.environ.get("DEMO_MASH_BUFFER", str(PRESS_BUFFER)))
 
-def make_button_sequence(buttons: Iterable[int]) -> Iterable[int]:
+
+def make_button_sequence(buttons: Iterable[int], buffer_size: int = None) -> Iterable[int]:
 	zero = itertools.repeat(button.NOTHING_BUTTON)
-	buffer_size = 12
+	if buffer_size is None:
+		buffer_size = PRESS_BUFFER
 	return [
 		half_press
 		for full_press in zip(zero, buttons, buttons, *([zero] * buffer_size))
@@ -19,7 +28,7 @@ def make_button_sequence(buttons: Iterable[int]) -> Iterable[int]:
 def generate_demo(buttons: Iterable[int], buffer_button: int = button.B_BUTTON, buffer_size: int = 1000) -> bytearray:
 	return bytearray([
 		*make_button_sequence(buttons),
-		*make_button_sequence([buffer_button] * buffer_size)
+		*make_button_sequence([buffer_button] * buffer_size, buffer_size=MASH_BUFFER)
 	])
 
 

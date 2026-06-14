@@ -4,7 +4,8 @@ from dataclasses import dataclass
 
 
 def create_concat_file(list_txt, files):
-	with open(list_txt, 'w') as f:
+	# newline="\n": ffmpeg's concat demuxer treats a CR as part of the filename
+	with open(list_txt, 'w', newline="\n") as f:
 		f.write("ffconcat version 1.0\n")
 		f.write("\n".join(f"file '{f}'" for f in files))
 
@@ -22,9 +23,9 @@ def build_movie(movie_context: "MovieContext"):
 	output_movie = f"{movie_context.movie_output_dir}/movies/{movie_context.movie_name}.mov"
 	os.makedirs(os.path.dirname(output_movie), exist_ok=True)
 
-	subprocess.call(["ffmpeg",
-	                 "-i", video_list_txt,
-	                 "-i", audio_list_txt,
+	subprocess.call(["ffmpeg", "-y",
+	                 "-f", "concat", "-safe", "0", "-i", video_list_txt,
+	                 "-f", "concat", "-safe", "0", "-i", audio_list_txt,
 	                 "-vf", "scale=1600x1440",
 	                 "-sws_flags", "neighbor",
 	                 "-c:v", "libx264",

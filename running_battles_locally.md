@@ -26,3 +26,19 @@ By default, the project will use `./output` and `./scratch` for output and scrat
 ## Run battles
 
 [battle_x_as_crystal.py](./battle_x_as_crystal.py) contains methods for running battles. If you want to run a battle from an ID, modify the line at the end of that file to use the appropriate ID, then run that script.
+
+## Run many battles
+
+For throughput runs, use [run_battle_batch.py](./run_battle_batch.py). It runs battles without rich turn-by-turn console output and can spread independent battles across multiple worker processes:
+
+```powershell
+py -3.10 .\run_battle_batch.py --random 100 --seed elo --workers 4 --batch-id test_run
+```
+
+You can also provide a text file with one battle ID per line:
+
+```powershell
+py -3.10 .\run_battle_batch.py --input .\battles\battle_list.txt --workers 4 --batch-id full_run
+```
+
+The output is saved as a protobuf battle batch under `output/batches/<batch-id>/` unless you pass `--output-dir`.

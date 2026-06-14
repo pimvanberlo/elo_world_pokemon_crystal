@@ -1,0 +1,34 @@
+WIN @134322306: maxdef=1 A=1 B=1 open=1 (end alive r0 b2)
+WIN @134998741: maxdef=1 A=1 B=1 open=1 (end alive r0 b1)
+WIN @135407558: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @142050581: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @142434856: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @143280089: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @143832098: maxdef=1 A=1 B=1 open=1 (end alive r0 b1)
+WIN @144057611: maxdef=3 A=1 B=1 open=1 (end alive r0 b1)
+WIN @144531100: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @144580617: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+WIN @144946111: maxdef=2 A=1 B=1 open=1 (end alive r0 b1)
+Battles: 18181819 in 1525.45s (11919/s)
+RED  wins: 18181808  (99.9999%)
+BLUE wins:       11  (0.0001%)
+DRAWS:            0  (0.0000%)
+
+Red survivors at end (how close Blue got; 0 = Blue won):
+  0 Red left:       11  (0.000%)
+  1 Red left:     9419  (0.052%)
+  2 Red left:   301717  (1.659%)
+  3 Red left:  3235396  (17.795%)
+  4 Red left:  9203284  (50.618%)
+  5 Red left:  5070104  (27.886%)
+  6 Red left:   361888  (1.990%)
+Best Blue result: forced Red down to 0 survivor(s).
+
+FILTER FALSE-NEGATIVE ANALYSIS (11 Blue wins):
+  violated diff>=2 (rule C):        8
+  violated old rule A (Pikachu):    11
+  violated old rule B (Blastoise):  11
+  violated opening rule (general):  11
+  KILLED by live rules (open|C):    11
+  SURVIVE live rules (clean wins):  0
+First Blue win at sim-index 134322306

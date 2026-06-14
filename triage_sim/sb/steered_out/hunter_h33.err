@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 322, in <module>
+    main()
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 308, in main
+    plan = run_attempt(a, K, rng, work, log)
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 261, in run_attempt
+    result = probe(env, node, K, rng)
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 173, in probe
+    seq, items_after, act = decide_red_action(env, save, node["items"], ai_pair)
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\steered_search.py", line 126, in decide_red_action
+    ai = bx.get_ai_action(battle_save=save, base_save=files.BASE_AI_SAVE,
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\battle_x_as_crystal.py", line 104, in get_ai_action
+    call_bgb(in_save=working_save, out_save=out_save, breakpoint_list=[
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\detrng_protocol.py", line 76, in wrapped
+    call_fn(in_save, out_save, breakpoint_list, demo=demo, movie_context=movie_context, **kw)
+  File "C:\Users\pimme\Documents\Development\elo_world_pokemon_crystal\triage_sim\sb\sb_backend.py", line 56, in call_sameboy
+    raise RuntimeError("sb_run failed rc=%d (breakpoints=%r)" % (rc, breakpoint_list))
+RuntimeError: sb_run failed rc=-1 (breakpoints=['LoadEnemyMon', 'PlayerTurn_EndOpponentProtectEndureDestinyBond', 'EnemyTurn_EndOpponentProtectEndureDestinyBond', 'AI_Switch', 'EnemyUsedFullHeal', 'EnemyUsedMaxPotion', 'EnemyUsedFullRestore', 'EnemyUsedPotion', 'EnemyUsedSuperPotion', 'EnemyUsedHyperPotion', 'EnemyUsedXAccuracy', 'EnemyUsedGuardSpec', 'EnemyUsedDireHit', 'EnemyUsedXAttack', 'EnemyUsedXDefend', 'EnemyUsedXSpeed', 'EnemyUsedXSpecial'])

@@ -42,9 +42,19 @@ class BessSave:
 
 		self.ram_offset = int.from_bytes(core[156:160], 'little')
 
-		self.total_clocks_offset = self.save.index(b'totalclks') + 0xE
+		# These are BGB-specific named extension fields. SameBoy's BESS output (used by
+		# the Stage-2 search backend) omits them; tolerate their absence since they're
+		# only needed for get_total_clocks (BGB breakpoint conditions) and randomize_rdiv,
+		# which only run on Python-created BGB-format saves.
+		try:
+			self.total_clocks_offset = self.save.index(b'totalclks') + 0xE
+		except ValueError:
+			self.total_clocks_offset = None
 
-		self.divisor_offset = self.save.index(b'divider') + 0xD
+		try:
+			self.divisor_offset = self.save.index(b'divider') + 0xD
+		except ValueError:
+			self.divisor_offset = None
 
 	def get_value(self, address: "MemoryAddress") -> bytearray:
 		offset = address.offset
@@ -61,6 +71,8 @@ class BessSave:
 		target.set_value(self.get_value(source_address), target_address)
 
 	def get_total_clocks(self) -> int:
+		if self.total_clocks_offset is None:
+			return 0
 		return struct.unpack_from("<Q", self.save[self.total_clocks_offset:])[0] & 0x7f_ff_ff_ff
 
 	def get_program_counter(self) -> int:

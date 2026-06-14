@@ -1,0 +1,21 @@
+/* MinGW lacks a visible getline declaration; SameBoy's debugger/gb.c use it.
+   Provide a small static implementation (force-included before all sources). */
+#ifndef SB_COMPAT_H
+#define SB_COMPAT_H
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/types.h>
+static ssize_t getline(char **lineptr, size_t *n, FILE *stream) {
+    if (!lineptr || !n || !stream) return -1;
+    if (*lineptr == NULL || *n == 0) { *n = 128; *lineptr = (char *)malloc(*n); if (!*lineptr) return -1; }
+    size_t i = 0; int c;
+    while ((c = fgetc(stream)) != EOF) {
+        if (i + 1 >= *n) { *n *= 2; char *p = (char *)realloc(*lineptr, *n); if (!p) return -1; *lineptr = p; }
+        (*lineptr)[i++] = (char)c;
+        if (c == '\n') break;
+    }
+    if (i == 0) return -1;
+    (*lineptr)[i] = '\0';
+    return (ssize_t)i;
+}
+#endif

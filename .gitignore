@@ -22,3 +22,30 @@
 /servers.xlsx
 /~$servers.xlsx
 /mosaic_red/
+
+# --- detRNG / fair-hunt working data (2026-06) ---
+__pycache__/
+*.pyc
+/scratch/
+/memory/
+triage_sim/sb/fair_logs/
+triage_sim/sb/search_logs/
+triage_sim/sb/steered_out/*.log
+triage_sim/**/*.exe
+triage_sim/**/*.dll
+triage_sim/**/*.o
+triage_sim/**/*.obj
+# generated/patched ROMs and emulator side-files (rebuilt by detrng_protocol)
+/static_files/pokecrystal11_detrng.gbc
+/static_files/pokecrystal11_detrng_fast.gbc
+/static_files/*.ram
+/static_files/pokecrystal11.gbc.rtc
+# hunt export bundle (large, regenerable)
+/hunt_export.zip
+# experiment captures / segment fixtures
+/static_files/c2*.sn1
+/static_files/c2.dem
+/static_files/seg*.sn1
+/static_files/seg*.dem
+/static_files/sb_out.sn1
+/static_files/captured_battlemenu.sn1

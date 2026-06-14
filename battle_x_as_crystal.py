@@ -169,14 +169,15 @@ def get_battle_mons(battle_save: BessSave) -> Tuple[Tuple[int, int, int, int], T
 	)
 
 
-def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=False):
+def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=False, verbose=True):
 	rng = random.Random(run_identifier)
 
 	# Set up working directory
 
 	directory_nonce = str(rng.randint(0, 999999999))
 
-	working_dir = os.path.abspath(f"{files.SCRATCH_DIR}/{run_identifier}")
+	battle_scratch_dir = os.path.abspath(f"{files.SCRATCH_DIR}/{run_identifier}")
+	working_dir = f"{battle_scratch_dir}/{directory_nonce}"
 	output_dir = os.path.abspath(f"{files.OUT_DIR}/{run_identifier}")
 	movie_working_dir = f"{working_dir}/movie_{directory_nonce}"
 	save_working_dir = f"{working_dir}/saves_{directory_nonce}"
@@ -209,7 +210,8 @@ def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=Fal
 
 	battle_log = start_new_battle(seed=run_identifier,
 	                              player=(player_class, player_index),
-	                              enemy=(enemy_class, enemy_index))
+	                              enemy=(enemy_class, enemy_index),
+	                              verbose=verbose)
 
 	# Load the data for the player trainer
 	base_save = load_save(files.BASE_SAVE)
@@ -255,11 +257,11 @@ def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=Fal
 		# Which breakpoint did we hit?
 		if pc == memory.breakpoints["WinTrainerBattle"]:
 			# Player won!
-			end_battle(battle_log, "PLAYER")
+			end_battle(battle_log, "PLAYER", verbose=verbose)
 			break
 		elif pc == memory.breakpoints["LostBattle"]:
 			# Enemy won!
-			end_battle(battle_log, "ENEMY")
+			end_battle(battle_log, "ENEMY", verbose=verbose)
 			break
 		elif pc == memory.breakpoints["SetUpBattlePartyMenu"]:
 			# AI is forced to switch out, what should we switch to?
@@ -275,7 +277,7 @@ def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=Fal
 			current_pokemon_index = get_current_pokemon_index(battle_save)
 
 			button_sequence = choose_pokemon(current_pokemon_index, target_pokemon)
-			add_turn(battle_log, "FORCE_SWITCH", target_pokemon, player_battle_mon, enemy_battle_mon)
+			add_turn(battle_log, "FORCE_SWITCH", target_pokemon, player_battle_mon, enemy_battle_mon, verbose=verbose)
 		else:
 			# We're at the battle menu, what should we choose?
 
@@ -302,7 +304,7 @@ def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=Fal
 
 				current_player_items[current_player_items.index(item_id)] = 0x0
 
-				add_turn(battle_log, "ITEM", item_id, player_battle_mon, enemy_battle_mon)
+				add_turn(battle_log, "ITEM", item_id, player_battle_mon, enemy_battle_mon, verbose=verbose)
 
 			elif ai_pc == memory.breakpoints["AI_Switch"]:
 				target_pokemon = ai_output.get_value(memory.wEnemySwitchMonIndex)[0] - 1
@@ -310,7 +312,7 @@ def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=Fal
 
 				button_sequence = select_switch() + choose_pokemon(current_pokemon_index, target_pokemon)
 
-				add_turn(battle_log, "SWITCH", target_pokemon, player_battle_mon, enemy_battle_mon)
+				add_turn(battle_log, "SWITCH", target_pokemon, player_battle_mon, enemy_battle_mon, verbose=verbose)
 
 			else:
 				selected_move_index = ai_output.get_value(memory.wCurEnemyMoveNum)[0]
@@ -321,7 +323,7 @@ def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=Fal
 				# TODO: how does struggle work?
 				player_moves = battle_save.get_value(memory.wBattleMonMoves)
 
-				add_turn(battle_log, "MOVE", player_moves[selected_move_index], player_battle_mon, enemy_battle_mon)
+				add_turn(battle_log, "MOVE", player_moves[selected_move_index], player_battle_mon, enemy_battle_mon, verbose=verbose)
 
 		write_file(out_demo_path, button_sequence)
 		turn_count += 1
@@ -333,38 +335,43 @@ def run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=Fal
 	for created_dir in [movie_working_dir, save_working_dir, demo_working_dir]:
 		shutil.rmtree(created_dir)
 	os.rmdir(working_dir)
+	try:
+		os.rmdir(battle_scratch_dir)
+	except OSError:
+		pass
 
 	return battle_log
 
 
-def run_random_battle(seed=None, save_movie=False):
+def run_random_battle(seed=None, save_movie=False, verbose=True):
 	if seed is None:
 		seed = str(random.randint(0, 2 ** 32))
 	rng = random.Random(seed)
-	print("rng seed", seed)
+	if verbose:
+		print("rng seed", seed)
 
 	player_trainer, enemy_trainer = rng.choice(raw_trainer_data), rng.choice(raw_trainer_data)
 
-	return run_battle_with_trainers(enemy_trainer, player_trainer, rng, save_movie)
+	return run_battle_with_trainers(enemy_trainer, player_trainer, rng, save_movie, verbose=verbose)
 
 
-def run_battle_with_trainers(enemy_trainer, player_trainer, rng, save_movie=False):
+def run_battle_with_trainers(enemy_trainer, player_trainer, rng, save_movie=False, verbose=True):
 	battle_nonce = rng.randint(0, 255)
 	run_identifier = encode_battle(player_trainer["class"], player_trainer["instance"], enemy_trainer["class"],
 	                               enemy_trainer["instance"], battle_nonce)
-	battle_log = run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=save_movie)
+	battle_log = run_one_battle(player_trainer, enemy_trainer, run_identifier, save_movie=save_movie, verbose=verbose)
 	return battle_log
 
 
-def run_battle_from_hashid(hashid: str, save_movie=False):
+def run_battle_from_hashid(hashid: str, save_movie=False, verbose=True):
 	player_trainer, enemy_trainer, battle_nonce = decode_battle(hashid)
 	battle_seed = hashid.replace(" ", "")
-	battle_log = run_one_battle(player_trainer, enemy_trainer, battle_seed, save_movie=save_movie)
+	battle_log = run_one_battle(player_trainer, enemy_trainer, battle_seed, save_movie=save_movie, verbose=verbose)
 	return battle_log
 
 
-def run_random_battles_batch(n=5):
-	battle_logs = [run_random_battle() for _ in range(n)]
+def run_random_battles_batch(n=5, verbose=True):
+	battle_logs = [run_random_battle(verbose=verbose) for _ in range(n)]
 	return make_batch(battle_logs)
 
 
